@@ -16,7 +16,12 @@ interface Props extends JSXBase.DOMAttributes<HTMLElement> {
   onFilterChange(e: { value?: string; items: any[] }): void;
 }
 
-export function filterDropdownItems(source: any[], val?: string, dataLabel?: string, filter: Props['filter'] = 'contains') {
+export function filterDropdownItems(
+  source: any[],
+  val?: string,
+  dataLabel?: string,
+  filter: Props['filter'] = 'contains',
+) {
   let newSource = [];
   const filterValue = val?.trim()?.toLocaleLowerCase();
   if (!filterValue) {
@@ -58,11 +63,11 @@ export const DropdownListFilter = (p: Props) => {
       class={{ 'filter-box': true }}
       type="text"
       {...p}
-      onClick={e => {
+      onClick={(e) => {
         e.preventDefault();
         p.onClick && p.onClick(e);
       }}
-      onInput={e => {
+      onInput={(e) => {
         p.onInput && p.onInput();
         const value = (e.currentTarget as HTMLInputElement)?.value;
         filterChange(value);

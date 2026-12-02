@@ -1,4 +1,14 @@
-import { Component, h, Prop, Event, EventEmitter, Method, Listen, State, Watch } from '@stencil/core';
+import {
+  Component,
+  h,
+  Prop,
+  Event,
+  EventEmitter,
+  Method,
+  Listen,
+  State,
+  Watch,
+} from '@stencil/core';
 
 @Component({ tag: 'revo-list', styleUrl: 'revo-list.style.scss' })
 export class RevoDropdownList {
@@ -17,7 +27,10 @@ export class RevoDropdownList {
 
   @Prop() template!: (item: any) => unknown;
 
-  @Event({ bubbles: false }) changed: EventEmitter<{ item: any; e: globalThis.Event }>;
+  @Event({ bubbles: false }) changed: EventEmitter<{
+    item: any;
+    e: globalThis.Event;
+  }>;
 
   @Method() async moveSelection(step: number) {
     const sourceItems = this.sourceItems || [];
@@ -88,12 +101,12 @@ export class RevoDropdownList {
       const isSelected = parseInt(i) === this.currentItem;
       const props = {
         class: { selected: isSelected },
-        ref: e => {
+        ref: (e) => {
           if (isSelected) {
             this.selectedEl = e;
           }
         },
-        onClick: e => this.changed.emit({ item, e }),
+        onClick: (e) => this.changed.emit({ item, e }),
       };
       const li = <li {...props}>{this.template(item)}</li>;
       items.push(li);

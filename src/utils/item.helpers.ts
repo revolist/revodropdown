@@ -1,4 +1,4 @@
-export function getItemLabel<T>(item: T, dataLabel?: string): T|string {
+export function getItemLabel<T>(item: T, dataLabel?: string): T | string {
   if (!item) {
     return '';
   }

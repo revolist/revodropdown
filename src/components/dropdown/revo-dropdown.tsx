@@ -1,12 +1,30 @@
-import { Component, Prop, h, VNode, State, Listen, Event as StencilEvent, EventEmitter, Method, Watch, Host } from '@stencil/core';
+import {
+  Component,
+  Prop,
+  h,
+  VNode,
+  State,
+  Listen,
+  Event as StencilEvent,
+  EventEmitter,
+  Method,
+  Watch,
+  Host,
+} from '@stencil/core';
 import '../../utils/closestPolifill';
 import { UUID } from '../../utils/consts';
 import { getItemLabel, getItemValue } from '../../utils/item.helpers';
-import { DropdownListFilter, filterDropdownItems } from '../list/revo-list.filter';
+import {
+  DropdownListFilter,
+  filterDropdownItems,
+} from '../list/revo-list.filter';
 import { ArrowRenderer } from './arrow';
 
 export type DropdownCreateElement = typeof h;
-export type DropdownTemplate = (createElement: DropdownCreateElement, item: any) => ReturnType<DropdownCreateElement>;
+export type DropdownTemplate = (
+  createElement: DropdownCreateElement,
+  item: any,
+) => ReturnType<DropdownCreateElement>;
 
 @Component({
   tag: 'revo-dropdown',
@@ -105,7 +123,10 @@ export class RevoDropdown {
   /**
    * When value changed
    */
-  @StencilEvent({ eventName: 'changed' }) changeValue: EventEmitter<{ val: any; originalEvent?: globalThis.Event }>;
+  @StencilEvent({ eventName: 'changed' }) changeValue: EventEmitter<{
+    val: any;
+    originalEvent?: globalThis.Event;
+  }>;
   /**
    * Before element close, can be prevented
    */
@@ -151,7 +172,10 @@ export class RevoDropdown {
   /**
    * Change value
    */
-  @Method() async doChange(val: any, originalEvent?: globalThis.Event): Promise<void> {
+  @Method() async doChange(
+    val: any,
+    originalEvent?: globalThis.Event,
+  ): Promise<void> {
     this.value = getItemValue(val, this.dataId);
     this.changeValue.emit({ val: this.value, originalEvent });
     if (this.autocompleteInput) {
@@ -172,7 +196,9 @@ export class RevoDropdown {
   @Listen('mousedown', { target: 'document' })
   onMouseUp(e: MouseEvent): void {
     if (this.isVisible && !e.defaultPrevented) {
-      const isOutside = !(e.target as HTMLElement | null)?.closest(`[${UUID}="${this.uuid}"]`);
+      const isOutside = !(e.target as HTMLElement | null)?.closest(
+        `[${UUID}="${this.uuid}"]`,
+      );
       if (isOutside) {
         this.doClose();
       }
@@ -230,7 +256,10 @@ export class RevoDropdown {
     if (this.dropdown) {
       if (this.appendTo === 'body') {
         document.body.appendChild(this.dropdown);
-      } else if (this.appendTo !== 'current' && typeof this.appendTo === 'string') {
+      } else if (
+        this.appendTo !== 'current' &&
+        typeof this.appendTo === 'string'
+      ) {
         const el: HTMLElement = document.querySelector(this.appendTo);
         if (el instanceof HTMLElement) {
           el.appendChild(this.dropdown);
@@ -297,28 +326,36 @@ export class RevoDropdown {
           animated: this.animation,
           'no-animation': !this.animation,
         }}
-        ref={e => (this.dropdown = e)}
+        ref={(e) => (this.dropdown = e)}
       >
-        <div {...{ [UUID]: this.uuid }} class="dropdown-inner" ref={e => (this.dropdownInner = e)}>
+        <div
+          {...{ [UUID]: this.uuid }}
+          class="dropdown-inner"
+          ref={(e) => (this.dropdownInner = e)}
+        >
           {this.hasFilter && !this.autocomplete ? (
             <DropdownListFilter
-              ref={e => (this.dropdownInput = e)}
+              ref={(e) => (this.dropdownInput = e)}
               source={this.source}
               filter={this.filter}
               dataLabel={this.dataLabel}
               value={this.currentFilter || ''}
               filterValue={this.currentFilter || ''}
-              onKeyDown={e => this.onInputKeyDown(e)}
-              onFilterChange={e => this.onFilterChange(e)}
+              onKeyDown={(e) => this.onInputKeyDown(e)}
+              onFilterChange={(e) => this.onFilterChange(e)}
             />
           ) : undefined}
           <revo-list
-            ref={e => (this.revoList = e)}
+            ref={(e) => (this.revoList = e)}
             isFocused={true}
             selectedIndex={this.getValueIndex(this.value)}
             sourceItems={this.currentSource || this.source}
-            onChanged={e => this.doChange(e.detail.item, e.detail.e)}
-            template={item => (this.template ? this.template(h, item) : getItemLabel(item, this.dataLabel))}
+            onChanged={(e) => this.doChange(e.detail.item, e.detail.e)}
+            template={(item) =>
+              this.template
+                ? this.template(h, item)
+                : getItemLabel(item, this.dataLabel)
+            }
           />
         </div>
       </div>
@@ -327,28 +364,36 @@ export class RevoDropdown {
 
   renderSelect() {
     if (this.currentItem && this.selectedTemplate) {
-      return <div class="selected-value">{this.selectedTemplate(h, this.currentItem)}</div>;
+      return (
+        <div class="selected-value">
+          {this.selectedTemplate(h, this.currentItem)}
+        </div>
+      );
     }
-    const val = (this.currentItem && getItemLabel(this.currentItem, this.dataLabel)) || '';
+    const val =
+      (this.currentItem && getItemLabel(this.currentItem, this.dataLabel)) ||
+      '';
     return <input type="text" disabled class="filter-box" value={val} />;
   }
 
   renderAutocomplete() {
-    const val = this.currentItem ? getItemLabel(this.currentItem, this.dataLabel) : '';
+    const val = this.currentItem
+      ? getItemLabel(this.currentItem, this.dataLabel)
+      : '';
     return (
       <DropdownListFilter
-        ref={e => (this.autocompleteInput = e)}
+        ref={(e) => (this.autocompleteInput = e)}
         autocomplete="true"
         source={this.source}
         filter={this.filter}
         dataLabel={this.dataLabel}
         value={val}
         filterValue={this.currentFilter}
-        onKeyDown={e => this.onInputKeyDown(e)}
+        onKeyDown={(e) => this.onInputKeyDown(e)}
         onInput={() => this.showAutoComplete()}
         onFocus={() => this.showAutoComplete()}
         onClick={() => this.showAutoComplete()}
-        onFilterChange={e => this.onFilterChange(e)}
+        onFilterChange={(e) => this.onFilterChange(e)}
       />
     );
   }
@@ -362,10 +407,13 @@ export class RevoDropdown {
       [UUID]: this.uuid,
       class: {
         active: this.isVisible,
-        shrink: this.isVisible || !!this.currentItem || !!this.autocompleteInput?.value,
+        shrink:
+          this.isVisible ||
+          !!this.currentItem ||
+          !!this.autocompleteInput?.value,
       },
-      ref: e => (this.element = e),
-      onClick: e => this.selectClick(e),
+      ref: (e) => (this.element = e),
+      onClick: (e) => this.selectClick(e),
     };
     if (this.autocomplete) {
       props['autocomplete'] = true;
@@ -410,7 +458,12 @@ export class RevoDropdown {
   }
 
   private refreshFilteredSource(value?: string) {
-    this.currentSource = filterDropdownItems(this.source, value, this.dataLabel, this.filter);
+    this.currentSource = filterDropdownItems(
+      this.source,
+      value,
+      this.dataLabel,
+      this.filter,
+    );
     this.revoList?.refresh(this.currentSource);
   }
 
@@ -487,7 +540,8 @@ export class RevoDropdown {
 
     // left
     let currentLeft = left + visibleRect.left;
-    const rightSpace = visibleRect.right - (currentLeft + this.dropdown.clientWidth);
+    const rightSpace =
+      visibleRect.right - (currentLeft + this.dropdown.clientWidth);
     if (rightSpace < 0) {
       currentLeft += rightSpace;
     }
@@ -516,18 +570,36 @@ export class RevoDropdown {
 
     setDropdownVar('--rv-dropdown-bg', '--revo-grid-background');
     setDropdownVar('--rv-dropdown-color', '--revo-grid-text');
-    setDropdownVar('--rv-dropdown-border', '--revo-grid-cell-border', '--revo-grid-border');
-    setDropdownVar('--rv-dropdown-input-bg', '--revo-grid-filter-panel-input-bg', '--revo-grid-background');
-    setDropdownVar('--rv-dropdown-hover', '--revo-grid-row-hover', '--revo-grid-focused-bg');
+    setDropdownVar(
+      '--rv-dropdown-border',
+      '--revo-grid-cell-border',
+      '--revo-grid-border',
+    );
+    setDropdownVar(
+      '--rv-dropdown-input-bg',
+      '--revo-grid-filter-panel-input-bg',
+      '--revo-grid-background',
+    );
+    setDropdownVar(
+      '--rv-dropdown-hover',
+      '--revo-grid-row-hover',
+      '--revo-grid-focused-bg',
+    );
   }
 
   private clientRectangle() {
     const rect = {
-      top: window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop,
+      top:
+        window.pageYOffset ||
+        document.documentElement.scrollTop ||
+        document.body.scrollTop,
       bottom: 0,
       centerY: 0,
       height: document.body.clientHeight,
-      left: window.pageXOffset || document.documentElement.scrollLeft || document.body.scrollLeft,
+      left:
+        window.pageXOffset ||
+        document.documentElement.scrollLeft ||
+        document.body.scrollLeft,
       right: 0,
       width: document.body.clientWidth,
       centerX: 0,
@@ -540,7 +612,7 @@ export class RevoDropdown {
   }
 
   private uuidv4(stamp: number) {
-    return `${stamp}-xx-y`.replace(/[xy]/g, c => {
+    return `${stamp}-xx-y`.replace(/[xy]/g, (c) => {
       var r = (Math.random() * 16) | 0,
         v = c == 'x' ? r : (r & 0x3) | 0x8;
       return v.toString(16);
