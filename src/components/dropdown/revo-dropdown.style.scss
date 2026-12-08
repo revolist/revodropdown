@@ -91,7 +91,9 @@ revo-dropdown {
     display: block;
     transform-origin: top left;
     line-height: 1;
-    transition: color $time cubic-bezier(0, 0, 0.2, 1) 0ms, transform $time cubic-bezier(0, 0, 0.2, 1) 0ms;
+    transition:
+      color $time cubic-bezier(0, 0, 0.2, 1) 0ms,
+      transform $time cubic-bezier(0, 0, 0.2, 1) 0ms;
     transform: translate($font-size, $font-size) scale(1);
     pointer-events: none;
   }
